@@ -3,7 +3,7 @@ package common;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.security.GeneralSecurityException;
 import java.security.SecureRandom;
 import javax.crypto.Cipher;
@@ -21,7 +21,13 @@ public final class CryptoUtils {
     /** Tạo một lần trên máy chủ. Không ghi đè khóa đang dùng. */
     public static void createKey(Path file) throws IOException {
         Files.createDirectories(file.toAbsolutePath().getParent());
-        Files.write(file, randomBytes(32), StandardOpenOption.CREATE_NEW);
+        if (file.getFileSystem().supportedFileAttributeViews().contains("posix")) {
+            Files.createFile(file, PosixFilePermissions.asFileAttribute(
+                    PosixFilePermissions.fromString("rw-------")));
+        } else {
+            Files.createFile(file);
+        }
+        Files.write(file, randomBytes(32));
     }
 
     public static SecretKey loadKey(Path file) throws IOException {
