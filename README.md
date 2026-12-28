@@ -4,7 +4,7 @@
 
 Nhóm xây dựng ứng dụng chia sẻ tệp trong mạng LAN. Người dùng chọn tệp trên máy mình, tải lên máy chủ và xem danh sách để tải về từ máy khác. Bên gửi nén bằng GZIP rồi mã hóa bằng AES. Bên nhận giải mã, giải nén và lưu lại tệp gốc. Máy chủ cần phục vụ nhiều kết nối TCP cùng lúc.
 
-> **Bản khởi tạo ngày 28/12/2026** — Chạy được ví dụ TCP trên cùng một máy với `LIST` và `QUIT`. Hai mục hiển thị là dữ liệu mẫu. Chưa có giao diện, kho tệp, truyền tệp thật, nén hay mã hóa.
+>— Chạy được ví dụ TCP trên cùng một máy với `LIST` và `QUIT`. Hai mục hiển thị là dữ liệu mẫu. Chưa có giao diện, kho tệp, truyền tệp thật, nén hay mã hóa.
 
 ## Bắt đầu từ đây
 
