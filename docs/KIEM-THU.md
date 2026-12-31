@@ -4,17 +4,27 @@
 
 Dùng tệp mẫu tự tạo và thư mục riêng. Ghi lại phiên bản commit, JDK, hệ điều hành, số client và kết quả thực tế. Khi demo LAN, chạy server trên một máy và kết nối từ máy khác bằng IP nội bộ.
 
-| Mã | Thao tác | Điều kiện đạt | Trạng thái ban đầu |
+| Mã | Thao tác | Điều kiện đạt | Kết quả trên nhánh Bảo |
 | --- | --- | --- | --- |
-| T01 | Chạy JAR trên JDK 22 | LIST nhận đúng tên tiếng Việt và tệp 0 byte, QUIT nhận EOF, chương trình thoát | Đạt trên loopback với dữ liệu mẫu |
-| T02 | Làm mới khi kho rỗng, thêm tệp thật rồi làm mới lại | Số mục và dung lượng đúng, không hiện tệp đang nhận | Chờ triển khai |
-| T03 | Upload rồi tải về TXT, PDF, JPG, ZIP và tệp 0 byte | SHA-256 từng cặp trùng nhau, không yêu cầu ZIP phải nhỏ hơn | Chờ triển khai |
-| T04 | Gửi tệp lớn hơn giới hạn heap của JVM trong mức cho phép | Không tràn bộ nhớ, giao diện vẫn phản hồi, tiến trình hoàn tất sau kiểm tra | Chờ triển khai |
-| T05 | Hai client cùng gửi tên giống nhau, client thứ ba gọi LIST | Hai bản riêng biệt, không ghi đè, không lộ tệp dở | Chờ triển khai |
-| T06 | Ngắt client giữa lúc gửi và kết nối lại | Không có tệp hỏng trong kho, dọn tệp tạm, phiên khác vẫn hoạt động | Chờ triển khai |
-| T07 | Dùng sai khóa hoặc sửa một byte dữ liệu mẫu | Xác thực thất bại, không công bố tệp | Chờ triển khai |
-| T08 | Yêu cầu tệp thiếu, tên vượt thư mục hoặc kích thước quá giới hạn | Lỗi rõ ràng, không đọc ghi ngoài kho | Chờ triển khai |
-| T09 | Thực hiện hai chiều từ hai máy trong LAN | Có ảnh client, log server và kết quả đối chiếu tệp | Chờ triển khai |
+| T01 | Chạy common.ProtocolDemo trên JDK 22 | LIST nhận đúng tên tiếng Việt và tệp 0 byte, QUIT nhận EOF, chương trình thoát | Đạt trên loopback với dữ liệu mẫu |
+| T02 | Làm mới khi kho rỗng, thêm tệp thật rồi làm mới lại | Số mục và dung lượng đúng, không hiện tệp đang nhận | Đạt với Probe và DemoStorage |
+| T03 | Upload rồi tải về TXT, PDF, JPG, ZIP và tệp 0 byte | SHA-256 từng cặp trùng nhau, không yêu cầu ZIP phải nhỏ hơn | Đạt tệp rỗng và nhị phân nhiều khối, còn các định dạng thực tế |
+| T04 | Gửi tệp lớn hơn giới hạn heap của JVM trong mức cho phép | Không tràn bộ nhớ, giao diện vẫn phản hồi, tiến trình hoàn tất sau kiểm tra | Đạt 64 MiB với heap 32 MiB trên loopback, chờ GUI |
+| T05 | Hai client cùng gửi tên giống nhau, client thứ ba gọi LIST | Hai bản riêng biệt, không ghi đè, không lộ tệp dở | Kho thử trả ERR EXISTS, chờ kho chính và test đồng thời cùng tên |
+| T06 | Ngắt client giữa lúc gửi và kết nối lại | Không có tệp hỏng trong kho, dọn tệp tạm, phiên khác vẫn hoạt động | Đạt dọn tệp và duy trì phiên còn lại, chờ thử kết nối lại bằng GUI |
+| T07 | Dùng sai khóa hoặc sửa một byte dữ liệu mẫu | Xác thực thất bại, không công bố tệp | Đạt sai khóa, sai tên trong AAD và sửa tag ở tầng TransferUtils |
+| T08 | Yêu cầu tệp thiếu, tên vượt thư mục hoặc kích thước quá giới hạn | Lỗi rõ ràng, không đọc ghi ngoài kho | Đạt tên không hợp lệ và thiếu tệp, chờ test vượt hạn mức |
+| T09 | Thực hiện hai chiều từ hai máy trong LAN | Có ảnh client, log server và kết quả đối chiếu tệp | Chờ hai máy LAN |
+
+### Chạy lại kiểm thử
+
+`mvn clean package` chạy CoreChecks trong pha test bằng exec-maven-plugin. Kiểm tra dòng `PASS: TCP` và `BUILD SUCCESS`. Bài thử tự tạo khóa, tệp và hai phiên TCP độc lập, mở phiên thứ ba để ngắt giữa lúc upload, sau đó dọn thư mục tạm. Không dùng kho cá nhân. Lệnh dưới đây chạy lại với 8.192 khối × 8.192 byte dữ liệu ngẫu nhiên. Cần khoảng 300 MiB đĩa trống.
+
+```sh
+java -Xmx32m -cp "target/classes:target/test-classes" server.CoreChecks 8192
+```
+
+Trên Windows thay dấu hai chấm trong classpath bằng dấu chấm phẩy. Để thử thủ công server và Probe ở hai tiến trình riêng, xem [README](../README.md). Client thử trong terminal chỉ gọi LIST và QUIT. CoreChecks gọi thêm upload và download.
 
 ### Minh chứng
 

@@ -18,6 +18,28 @@ public final class Protocol {
     public static final String OK = "OK";
     public static final String ERR = "ERR";
 
+    public static final int TRANSFER_VERSION = 1;
+    public static final long MAX_FILE_SIZE = 1L << 30;
+    public static final long MAX_COMPRESSED_SIZE = MAX_FILE_SIZE + (2L << 20);
+    public static final int READ_TIMEOUT_MS = 60_000;
+
+    /** Tên đơn dùng được trên cả Windows và macOS, không cho đi ra ngoài kho. */
+    public static boolean validName(String name) {
+        return name != null && !name.isBlank() && !name.startsWith(".")
+                && !name.endsWith(".") && !name.endsWith(" ")
+                && name.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= 240
+                && name.chars().noneMatch(c -> Character.isISOControl(c)
+                        || "/\\:*?\"<>|".indexOf(c) >= 0)
+                && !name.matches("(?i)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])([.].*)?");
+    }
+
+    public static void requireOk(DataInput in) throws IOException {
+        String status = in.readUTF();
+        if (!OK.equals(status)) {
+            throw new IOException(status);
+        }
+    }
+
     private Protocol() {}
 
     public static void writeList(DataOutput out, List<FileInfo> files) throws IOException {
@@ -46,7 +68,7 @@ public final class Protocol {
         for (int i = 0; i < count; i++) {
             String name = in.readUTF();
             long size = in.readLong();
-            if (name.isBlank() || size < 0) {
+            if (!validName(name) || size < 0) {
                 throw new IOException("Dữ liệu LIST không hợp lệ");
             }
             files.add(new FileInfo(name, size));
