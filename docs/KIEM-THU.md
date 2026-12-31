@@ -2,7 +2,7 @@
 
 [Trang chính](../README.md) · [Giao thức](GIAO-THUC.md)
 
-Dùng tệp mẫu tự tạo và thư mục riêng. Ghi lại phiên bản commit, JDK, hệ điều hành, số client và kết quả thực tế. Khi demo LAN, chạy server trên một máy và kết nối từ máy khác bằng IP nội bộ.
+Dùng tệp mẫu tự tạo và thư mục riêng. Ghi lại phiên bản commit, JDK, hệ điều hành, số client và kết quả thực tế. Khi demo, làm theo [hướng dẫn ZeroTier](ZEROTIER.md) trên ba máy dùng ba mạng Internet riêng.
 
 | Mã | Thao tác | Điều kiện đạt | Kết quả trên nhánh Bảo |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Dùng tệp mẫu tự tạo và thư mục riêng. Ghi lại phiên bản commi
 | T06 | Ngắt client giữa lúc gửi và kết nối lại | Không có tệp hỏng trong kho, dọn tệp tạm, phiên khác vẫn hoạt động | Đạt dọn tệp và duy trì phiên còn lại, chờ thử kết nối lại bằng GUI |
 | T07 | Dùng sai khóa hoặc sửa một byte dữ liệu mẫu | Xác thực thất bại, không công bố tệp | Đạt sai khóa, sai tên trong AAD và sửa tag ở tầng TransferUtils |
 | T08 | Yêu cầu tệp thiếu, tên vượt thư mục hoặc kích thước quá giới hạn | Lỗi rõ ràng, không đọc ghi ngoài kho | Đạt tên không hợp lệ và thiếu tệp, chờ test vượt hạn mức |
-| T09 | Thực hiện hai chiều từ hai máy trong LAN | Có ảnh client, log server và kết quả đối chiếu tệp | Chờ hai máy LAN |
+| T09 | Duy gửi, Lâm tải về qua server Bảo rồi đổi vai trò trên ZeroTier | Có ảnh client, log server và kết quả đối chiếu tệp | Chờ kiểm thử ba máy |
 
 ### Chạy lại kiểm thử
 

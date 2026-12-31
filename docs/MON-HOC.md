@@ -26,7 +26,7 @@ Phiếu nhóm ghi **31/12/2026** là ngày dự kiến hoàn thành. Đối chi�
 
 | Tiêu chí | Tỷ trọng trong điểm đồ án | Minh chứng cần chuẩn bị |
 | --- | ---: | --- |
-| Nội dung | 50% | Sơ đồ hai chiều truyền, bản tin, demo LAN, log và kết quả đo |
+| Nội dung | 50% | Sơ đồ hai chiều truyền, bản tin, demo LAN ảo qua ZeroTier trên ba mạng Internet, log và kết quả đo |
 | Kỹ năng trình bày | 10% | Tập chuyển phần giữa người giải thích, người thao tác và người đọc kết quả |
 | Hỏi đáp | 20% | Giải thích cách tách bản tin trên TCP, thứ tự nén và mã hóa, xử lý lỗi và truy cập đồng thời |
 | Làm việc nhóm | 20% | Phân công, lịch sử đóng góp, review, kiểm thử chung và phần trình bày của từng người |
