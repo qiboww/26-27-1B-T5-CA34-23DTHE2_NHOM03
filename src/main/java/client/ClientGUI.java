@@ -181,6 +181,7 @@ public final class ClientGUI extends JFrame {
         }
         client = null;
         model.setRowCount(0);
+        progressBar.setIndeterminate(false);
         progressBar.setValue(0);
         statusLabel.setText("Đã ngắt kết nối");
         if (busy) {
