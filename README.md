@@ -10,7 +10,7 @@ Nhóm xây dựng ứng dụng chia sẻ tệp trong mạng LAN. Người dùng 
 
 | MSSV | Họ và tên | Công việc đã thực hiện có thể đối chiếu trên GitHub | Pull Request |
 | --- | --- | --- | --- |
-| 2280600227 | Phan Quốc Bảo | Khởi tạo dự án, giao thức TCP, server đa luồng, GZIP, AES-GCM, SHA-256, kiểm thử và tích hợp | [#3](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/pull/3) |
+| 2280600227 | Phan Quốc Bảo | Khởi tạo dự án, giao thức TCP, server đa luồng, GZIP, AES-GCM, SHA-256, kiểm thử, tích hợp và tài liệu quy trình Git | [#3](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/pull/3), [#12](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/pull/12) |
 | 2280600436 | Đỗ Nguyễn Bảo Duy | FileClient, ClientGUI Swing, cấu hình chạy và sửa thanh tiến trình khi ngắt | [#1](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/pull/1), [#2](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/pull/2) |
 | 2180604341 | Nguyễn Sơn Lâm | Chưa có PR đã tích hợp | — |
 | 2180607664 | Trần Ngô Trung Kiên | Nhóm trưởng theo phiếu đăng ký, chưa có PR đã tích hợp | — |
