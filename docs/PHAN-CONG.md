@@ -8,7 +8,7 @@ Nhóm trưởng theo phiếu đăng ký là Trần Ngô Trung Kiên. Phan Quốc
 
 - **Đã có trên nhánh nền** — FileServer, ClientHandler, thư viện GZIP, AES-GCM, SHA-256, TransferUtils, API lưu trữ và nhật ký. Xem [giao thức v1](GIAO-THUC.md).
 - **Ghép với Lâm** — Thay DemoStorage và log console bằng StorageManager và ServerLogger sau khi kiểm tra trùng tên và nhiều phiên.
-- **Ghép với Duy** — Kiểm tra client thật theo Probe, theo dõi tiến trình và thử trên LAN. Review thay đổi giao thức, demo đa luồng và bảo mật.
+- **Ghép với Duy** — Kiểm tra client thật theo Probe, theo dõi tiến trình và thử qua ZeroTier. Review thay đổi giao thức, demo đa luồng và bảo mật.
 
 ## Đỗ Nguyễn Bảo Duy
 
@@ -26,7 +26,7 @@ Nhóm trưởng theo phiếu đăng ký là Trần Ngô Trung Kiên. Phan Quốc
 
 - **Bảo** viết báo cáo Word theo mẫu khoa và tổng hợp phiếu thuyết minh. Duy gửi ảnh giao diện, Lâm gửi log và số đo LAN.
 - **Cả nhóm** cùng làm slide và trình bày. Bảo phụ trách server, giao thức, nén và mã hóa. Duy trình diễn kết nối, tải lên và tải xuống. Lâm trình bày kho tệp, nhật ký và kết quả kiểm thử.
-- Lâm điều phối Issue #11 và ghép nội dung. Cả ba chạy thử trên hai máy, thống nhất thứ tự trình bày và chuẩn bị phương án dự phòng.
+- Lâm điều phối Issue #11 và ghép nội dung. Cả ba chạy thử trên ba máy khác mạng qua ZeroTier, thống nhất thứ tự trình bày và chuẩn bị phương án dự phòng.
 
 ## Ba mốc tích hợp
 
@@ -34,7 +34,7 @@ Nhóm trưởng theo phiếu đăng ký là Trần Ngô Trung Kiên. Phan Quốc
 | --- | --- | --- |
 | 1. Danh sách thật | Bảo dùng `Protocol.writeList`, Lâm trả `List<FileInfo>`, Duy dùng `Protocol.readList` | Hai client làm mới được bảng, đóng một phiên không ảnh hưởng phiên kia |
 | 2. Truyền tệp | Dùng định dạng v1 và API chung trong TransferUtils | Upload rồi download cho kết quả cùng SHA-256, lỗi không để lại tệp hoàn chỉnh giả |
-| 3. Demo LAN | Chạy trên hai máy, phân chia phần nói và câu hỏi | Có log, số đo, ảnh minh chứng, báo cáo, slide và phiếu thuyết minh |
+| 3. Demo ZeroTier | Chạy trên ba máy khác mạng qua ZeroTier, phân chia phần nói và câu hỏi | Có log, số đo, ảnh minh chứng, báo cáo, slide và phiếu thuyết minh |
 
 ## Quy trình Git theo tài liệu học phần
 
@@ -69,7 +69,7 @@ Xem [milestone](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/milest
 | [#6](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/6) | Lâm | Triển khai ServerLogger | `feature/2180604341-issue-6-server-log` |
 | [#7](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/7) | Duy | Kiểm thử Swing khi mất mạng và kết nối lại | `feature/2280600436-issue-7-client-reconnect` |
 | [#8](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/8) | Bảo | Kiểm thử tích hợp client và kho chính | `feature/2280600227-issue-8-integration` |
-| [#9](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/9) | Lâm | Kiểm thử LAN trên hai máy | `feature/2180604341-issue-9-lan` |
+| [#9](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/9) | Lâm | [Kiểm thử ba máy khác mạng qua ZeroTier](ZEROTIER.md) | `feature/2180604341-issue-9-lan` |
 | [#10](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/10) | Bảo | Hoàn thiện báo cáo Word và phiếu thuyết minh | `feature/2280600227-issue-10-bao-cao` |
 | [#11](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/11) | Lâm điều phối | Cả nhóm cùng làm slide và demo | `feature/2180604341-issue-11-slide` |
 

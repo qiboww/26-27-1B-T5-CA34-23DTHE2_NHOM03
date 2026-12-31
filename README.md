@@ -2,7 +2,9 @@
 
 **HUTECH · CMP180 · Lập trình mạng máy tính · 23DTHE2 · Nhóm 03**
 
-Nhóm xây dựng ứng dụng chia sẻ tệp trong mạng LAN. Người dùng chọn tệp trên máy mình, tải lên máy chủ và xem danh sách để tải về từ máy khác. Bên gửi nén bằng GZIP rồi mã hóa bằng AES. Bên nhận giải mã, giải nén và lưu lại tệp gốc. Máy chủ cần phục vụ nhiều kết nối TCP cùng lúc.
+**[Hướng dẫn demo 3 máy qua ZeroTier](docs/ZEROTIER.md)** — Bảo chạy server, Duy và Lâm chạy client. Mỗi máy dùng một mạng Internet riêng. Đã kết nối ZeroTier, đang chờ kiểm thử truyền tệp trên cả ba máy.
+
+Nhóm xây dựng ứng dụng chia sẻ tệp trên LAN, gồm cả LAN ảo qua ZeroTier. Người dùng chọn tệp trên máy mình, tải lên máy chủ và xem danh sách để tải về từ máy khác. Bên gửi nén bằng GZIP rồi mã hóa bằng AES. Bên nhận giải mã, giải nén và lưu lại tệp gốc. Máy chủ cần phục vụ nhiều kết nối TCP cùng lúc.
 
 **Trạng thái trên main** — Đã tích hợp server TCP, thư viện truyền tệp, FileClient và giao diện Swing. Hiện dùng DemoStorage và log console. Xem [các việc còn lại](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/milestone/1).
 
@@ -64,9 +66,9 @@ java -jar target/Nhom3_CK_LTM-1.0-SNAPSHOT.jar --init-key
 java -jar target/Nhom3_CK_LTM-1.0-SNAPSHOT.jar
 ```
 
-Cùng máy và cùng tài khoản hệ điều hành thì dùng chung tệp đó. Trên hai máy, chuyển đúng bản khóa qua kênh riêng và đặt vào cùng đường dẫn tương đối trong thư mục người dùng của client. Không tạo hai khóa khác nhau. Không đưa khóa vào Git, kho chia sẻ hay ảnh minh chứng.
+Cùng máy và cùng tài khoản hệ điều hành thì dùng chung tệp đó. Khi dùng nhiều máy, chuyển cùng một khóa từ server cho mỗi client qua kênh riêng và đặt vào cùng đường dẫn tương đối trong thư mục người dùng của client. Không tạo hai khóa khác nhau. Không đưa khóa vào Git, kho chia sẻ hay ảnh minh chứng.
 
-Để thử trên LAN tin cậy, thay IP minh họa dưới đây bằng địa chỉ LAN của máy chủ. Thứ tự tham số là địa chỉ bind, cổng, thư mục kho.
+Khi demo, thay IP minh họa dưới đây bằng IPv4 ZeroTier của máy Bảo (không kèm /24). Thứ tự tham số là địa chỉ bind, cổng, thư mục kho.
 
 ```sh
 java -jar target/Nhom3_CK_LTM-1.0-SNAPSHOT.jar 192.168.1.20 5050 server_storage
