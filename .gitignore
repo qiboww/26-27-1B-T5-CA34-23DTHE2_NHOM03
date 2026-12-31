@@ -21,3 +21,7 @@
 *.jks
 /config/local.properties
 /PROJECT_CONTEXT.txt
+/bin/
+/node_modules/
+*.jar
+*.zip
