@@ -18,7 +18,7 @@ Dùng tệp mẫu tự tạo và thư mục riêng. Ghi lại phiên bản commi
 
 ### Chạy lại kiểm thử
 
-`mvn clean package` chạy CoreChecks trong pha test bằng exec-maven-plugin. Kiểm tra dòng `PASS: TCP` và `BUILD SUCCESS`. Bài thử tự tạo khóa, tệp và hai phiên TCP độc lập, mở phiên thứ ba để ngắt giữa lúc upload, sau đó dọn thư mục tạm. Không dùng kho cá nhân. Lệnh dưới đây chạy lại với 8.192 khối × 8.192 byte dữ liệu ngẫu nhiên. Cần khoảng 300 MiB đĩa trống.
+`mvn clean package` chạy CoreChecks trong pha test bằng maven-antrun-plugin. Kiểm tra dòng `PASS: TCP` và `BUILD SUCCESS`. Bài thử tự tạo khóa, tệp và hai phiên TCP độc lập, mở phiên thứ ba để ngắt giữa lúc upload, sau đó dọn thư mục tạm. Không dùng kho cá nhân. Lệnh dưới đây chạy lại với 8.192 khối × 8.192 byte dữ liệu ngẫu nhiên. Cần khoảng 300 MiB đĩa trống.
 
 ```sh
 java -Xmx32m -cp "target/classes:target/test-classes" server.CoreChecks 8192

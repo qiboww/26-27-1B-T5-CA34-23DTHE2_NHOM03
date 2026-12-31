@@ -11,7 +11,7 @@
 | NHOM03-DANGKYDETAICUOIKY.docx | Dùng TCP/IP, giao thức ứng dụng tự xây dựng, GZIP và AES với khóa cấu hình trước, chia sẻ riêng. Có danh sách tệp, upload, download, tiến trình, trạng thái, báo lỗi, nhật ký và server đa luồng trong LAN. |
 | Đề cương và Rubric HP Lập trình mạng máy tính | Đồ án cuối kỳ chiếm 50% điểm học phần. Nhóm cần chứng minh kết quả chạy thực tế và phối hợp khi trình bày. |
 
-JDK 22, Maven, Swing, tên lệnh, SHA-256 và quy trình pull request là lựa chọn kỹ thuật của nhóm. Các tài liệu đã đối chiếu không nêu số commit tối thiểu cho mỗi người.
+JDK 22, Maven, Swing, tên lệnh, và SHA-256 là lựa chọn kỹ thuật của nhóm. Các tài liệu đã đối chiếu không nêu số commit tối thiểu cho mỗi người.
 
 ## Hồ sơ và thời gian
 
@@ -32,3 +32,5 @@ Phiếu nhóm ghi **31/12/2026** là ngày dự kiến hoàn thành. Đối chi�
 | Làm việc nhóm | 20% | Phân công, lịch sử đóng góp, review, kiểm thử chung và phần trình bày của từng người |
 
 Tài liệu này tóm tắt các nguồn đã đọc ngày 28/12/2026. Nhóm cần cập nhật khi có thông báo mới của giảng viên.
+
+Theo tài liệu Quy trình thực hiện trên Git, mọi thay đổi mới cần Issue, nhánh đúng mẫu, PR có ảnh và review chéo. Xem [quy trình của nhóm](PHAN-CONG.md).
