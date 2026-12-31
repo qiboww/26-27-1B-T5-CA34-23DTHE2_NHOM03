@@ -20,7 +20,13 @@ Nhóm trưởng theo phiếu đăng ký là Trần Ngô Trung Kiên. Phan Quốc
 
 - **Làm trước** — Viết `server.StorageManager implements Storage` dùng thư mục cấu hình được. Liệt kê tệp đã hoàn thành, bỏ qua tệp tạm và liên kết tượng trưng. Kiểm thử bằng thư mục tạm riêng.
 - **Lưu trữ và log** — Giữ chỗ tên khi trùng, chỉ công bố tệp đã kiểm tra. Viết `ServerLogger implements ServerLog` ghi thời gian, luồng, IP, lệnh, kết quả và số byte trước/sau nén. Không ghi khóa hoặc nội dung tệp.
-- **Bàn giao** — Hai lượt tải lên cùng tên không ghi đè. Chạy [bộ kiểm thử](KIEM-THU.md), lưu minh chứng đã che dữ liệu cá nhân. Tổng hợp README, báo cáo theo mẫu khoa và slide. Trình bày kết quả kiểm thử.
+- **Bàn giao** — Hai lượt tải lên cùng tên không ghi đè. Chạy [bộ kiểm thử](KIEM-THU.md), lưu minh chứng đã che dữ liệu cá nhân. Cung cấp log và số liệu cho Bảo viết báo cáo. Trình bày kết quả kiểm thử.
+
+## Báo cáo Word, slide và demo
+
+- **Bảo** viết báo cáo Word theo mẫu khoa và tổng hợp phiếu thuyết minh. Duy gửi ảnh giao diện, Lâm gửi log và số đo LAN.
+- **Cả nhóm** cùng làm slide và trình bày. Bảo phụ trách server, giao thức, nén và mã hóa. Duy trình diễn kết nối, tải lên và tải xuống. Lâm trình bày kho tệp, nhật ký và kết quả kiểm thử.
+- Lâm điều phối Issue #11 và ghép nội dung. Cả ba chạy thử trên hai máy, thống nhất thứ tự trình bày và chuẩn bị phương án dự phòng.
 
 ## Ba mốc tích hợp
 
@@ -64,8 +70,8 @@ Xem [milestone](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/milest
 | [#7](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/7) | Duy | Kiểm thử Swing khi mất mạng và kết nối lại | `feature/2280600436-issue-7-client-reconnect` |
 | [#8](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/8) | Bảo | Kiểm thử tích hợp client và kho chính | `feature/2280600227-issue-8-integration` |
 | [#9](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/9) | Lâm | Kiểm thử LAN trên hai máy | `feature/2180604341-issue-9-lan` |
-| [#10](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/10) | Lâm | Hoàn thiện báo cáo và phiếu thuyết minh | `feature/2180604341-issue-10-bao-cao` |
-| [#11](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/11) | Lâm | Chuẩn bị slide và kịch bản demo | `feature/2180604341-issue-11-slide` |
+| [#10](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/10) | Bảo | Hoàn thiện báo cáo Word và phiếu thuyết minh | `feature/2280600227-issue-10-bao-cao` |
+| [#11](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/11) | Lâm điều phối | Cả nhóm cùng làm slide và demo | `feature/2180604341-issue-11-slide` |
 
 ### 3. Tạo nhánh từ main
 
