@@ -1,5 +1,7 @@
 # Demo ba máy qua ZeroTier
 
+**Kế hoạch, chưa triển khai** — [Tự dò server qua UDP và phân công Bảo #18, Duy #19](TU-DO-SERVER.md). Hiện tại vẫn nhập IP ZeroTier và cổng TCP bằng tay.
+
 [Theo dõi kết quả tại Issue #9](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/issues/9) · [Phân công](PHAN-CONG.md)
 
 **Ba máy dùng ba đường Internet khác nhau** (ví dụ một Wi-Fi và hai hotspot di động độc lập). Cả ba cùng tham gia mạng riêng ZeroTier của nhóm. ZeroTier cung cấp kết nối IP giữa ba máy. Ứng dụng Java vẫn dùng TCP, giao thức v1, GZIP, AES-256-GCM và SHA-256.
