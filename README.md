@@ -6,7 +6,7 @@
 
 Nhóm xây dựng ứng dụng chia sẻ tệp trên LAN, gồm cả LAN ảo qua ZeroTier. Người dùng chọn tệp trên máy mình, tải lên máy chủ và xem danh sách để tải về từ máy khác. Bên gửi nén bằng GZIP rồi mã hóa bằng AES. Bên nhận giải mã, giải nén và lưu lại tệp gốc. Máy chủ cần phục vụ nhiều kết nối TCP cùng lúc.
 
-**Trạng thái trên main** — Đã tích hợp server TCP, thư viện truyền tệp, FileClient và giao diện Swing. Hiện dùng DemoStorage và log console. Xem [các việc còn lại](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/milestone/1).
+**Trạng thái trên main** — Đã tích hợp server TCP, thư viện truyền tệp, FileClient và giao diện Swing. Kho tệp dùng StorageManager, log vẫn ra console. Xem [các việc còn lại](https://github.com/qiboww/26-27-1B-T5-CA34-23DTHE2_NHOM03/milestone/1).
 
 ## Bảng đóng góp
 

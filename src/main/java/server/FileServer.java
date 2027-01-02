@@ -94,7 +94,7 @@ public final class FileServer implements AutoCloseable {
         InetAddress address = InetAddress.getByName(args.length > 0 ? args[0] : "127.0.0.1");
         int port = args.length > 1 ? Integer.parseInt(args[1]) : Protocol.DEFAULT_PORT;
         Path root = Path.of(args.length > 2 ? args[2] : "server_storage");
-        var storage = new DemoStorage(root);
+        var storage = new StorageManager(root);
         if (Files.exists(keyFile) && keyFile.toRealPath().startsWith(root.toRealPath())) {
             throw new IOException("Khóa phải nằm ngoài kho chia sẻ");
         }

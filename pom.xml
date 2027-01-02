@@ -46,6 +46,8 @@
                             <target>
                                 <java classname="server.CoreChecks" classpathref="maven.test.classpath"
                                       fork="true" failonerror="true" timeout="90000"/>
+                                <java classname="server.StorageChecks" classpathref="maven.test.classpath"
+                                      fork="true" failonerror="true" timeout="90000"/>
                             </target>
                         </configuration>
                     </execution>
