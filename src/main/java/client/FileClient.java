@@ -23,6 +23,8 @@ import javax.crypto.SecretKey;
 /**
  * Một phiên TCP tới FileServer theo giao thức v1.
  * Các lệnh chạy tuần tự (synchronized). close() không khóa để có thể ngắt giữa chừng.
+ *
+ * @author 2280600436
  */
 public final class FileClient implements AutoCloseable {
     private static final int CONNECT_TIMEOUT_MS = 5000;

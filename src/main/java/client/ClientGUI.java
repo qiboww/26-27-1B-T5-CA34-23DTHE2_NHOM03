@@ -34,18 +34,24 @@ import javax.swing.SwingWorker;
 import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
 
-/** Giao diện client. Mọi I/O chạy trong SwingWorker, mọi cập nhật giao diện chạy trên EDT. */
+/**
+ * Giao diện client. Mọi I/O chạy trong SwingWorker, mọi cập nhật giao diện chạy trên EDT.
+ *
+ * @author 2280600436
+ */
 public final class ClientGUI extends JFrame {
     private final JTextField hostField = new JTextField("127.0.0.1", 12);
     private final JTextField portField = new JTextField(String.valueOf(Protocol.DEFAULT_PORT), 5);
-    private final JButton connectButton = new JButton("Kết nối");
-    private final JButton disconnectButton = new JButton("Ngắt");
-    private final JButton refreshButton = new JButton("Làm mới");
-    private final JButton chooseButton = new JButton("Chọn tệp…");
-    private final JButton uploadButton = new JButton("Tải lên");
-    private final JButton downloadButton = new JButton("Tải xuống…");
-    private final JLabel selectedLabel = new JLabel("Chưa chọn tệp để tải lên");
+    private final JButton connectButton = Theme.button("Kết nối", true);
+    private final JButton disconnectButton = Theme.button("Ngắt", false);
+    private final JButton refreshButton = Theme.button("Làm mới", false);
+    private final JButton chooseButton = Theme.button("Chọn tệp…", false);
+    private final JButton uploadButton = Theme.button("Tải lên", true);
+    private final JButton downloadButton = Theme.button("Tải xuống…", false);
+    private final JLabel selectedLabel = new JLabel("Kéo thả tệp vào đây hoặc bấm Chọn tệp");
     private final JLabel statusLabel = new JLabel("Chưa kết nối");
+    private final JLabel hintLabel = new JLabel();
+    private final JLabel badgeLabel = new Theme.StatusDot();
     private final JProgressBar progressBar = new JProgressBar(0, 100);
     private final DefaultTableModel model = new DefaultTableModel(new Object[] {"Tên tệp", "Kích thước"}, 0) {
         @Override public boolean isCellEditable(int row, int column) {
@@ -56,7 +62,7 @@ public final class ClientGUI extends JFrame {
             return column == 1 ? Size.class : String.class;
         }
     };
-    private final JTable table = new JTable(model);
+    private final JTable table = Theme.table(model);
 
     private FileClient client; // Chỉ truy cập trên EDT.
     private boolean busy;
@@ -91,39 +97,232 @@ public final class ClientGUI extends JFrame {
     public ClientGUI() {
         super("Nhóm 03 • File Sharing");
 
-        var connection = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        connection.add(new JLabel("IP server"));
-        connection.add(hostField);
-        connection.add(new JLabel("Cổng"));
-        connection.add(portField);
-        connection.add(connectButton);
-        connection.add(disconnectButton);
+        var title = new JLabel("Kho tệp của nhóm mình");
+        title.setFont(Theme.font(java.awt.Font.BOLD, 24));
+        title.setForeground(Theme.CYAN);
+        var subtitle = new JLabel("Nhóm 03 gửi nhau vài tệp, nén GZIP và mã hóa AES-256-GCM khi truyền.");
+        subtitle.setForeground(Theme.MUTED);
+        var titles = new JPanel(new GridLayout(0, 1));
+        titles.setOpaque(false);
+        titles.add(title);
+        titles.add(subtitle);
+        badgeLabel.setFont(Theme.font(java.awt.Font.BOLD, 13));
+        var header = new JPanel(new BorderLayout()) {
+            @Override protected void paintComponent(java.awt.Graphics graphics) {
+                var g2 = (java.awt.Graphics2D) graphics.create();
+                g2.setPaint(new java.awt.GradientPaint(0, 0, Theme.BG, getWidth(), 0, new java.awt.Color(0x2A2350)));
+                g2.fillRect(0, 0, getWidth(), getHeight());
+                g2.dispose();
+            }
+        };
+        header.setBorder(BorderFactory.createEmptyBorder(16, 24, 16, 24));
+        header.add(titles, BorderLayout.WEST);
+        var badgeBox = new JPanel(new java.awt.GridBagLayout());
+        badgeBox.setOpaque(false);
+        badgeBox.add(badgeLabel);
+        header.add(badgeBox, BorderLayout.EAST);
 
+        var inputs = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        inputs.setOpaque(false);
+        inputs.add(Theme.field(hostField, "terminal", "IP SERVER"));
+        inputs.add(javax.swing.Box.createHorizontalStrut(20));
+        inputs.add(Theme.field(portField, "plug", "CỔNG"));
+
+        hintLabel.setFont(Theme.font(java.awt.Font.BOLD, 13));
+        hintLabel.setForeground(Theme.TEXT);
+        hintLabel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 1, 0, 0, Theme.LINE),
+                BorderFactory.createEmptyBorder(0, 20, 0, 0)));
+
+        connectButton.putClientProperty("tone", new java.awt.Color(0x34D38A));
+        connectButton.setIcon(Theme.glyph("check"));
+        disconnectButton.setText("Ngắt kết nối");
+        disconnectButton.putClientProperty("tone", new java.awt.Color(0xE8606A));
+        disconnectButton.setIcon(Theme.glyph("ban"));
+        var buttons = new JPanel(new java.awt.GridBagLayout());
+        buttons.setOpaque(false);
+        buttons.add(connectButton);
+        buttons.add(disconnectButton);
+
+        var connection = Theme.glassCard(new BorderLayout(20, 0));
+        connection.add(inputs, BorderLayout.WEST);
+        connection.add(hintLabel);
+        connection.add(buttons, BorderLayout.EAST);
+
+        table.setBackground(Theme.SURFACE);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.setAutoCreateRowSorter(true);
-        table.setRowHeight(24);
-        table.getColumnModel().getColumn(0).setPreferredWidth(480);
-        table.getColumnModel().getColumn(1).setPreferredWidth(120);
+        Theme.style(table);
+        table.getColumnModel().getColumn(0).setPreferredWidth(520);
+        table.getColumnModel().getColumn(1).setPreferredWidth(140);
+        var scroll = new JScrollPane(table);
+        scroll.setBorder(BorderFactory.createEmptyBorder());
+        var bar = scroll.getVerticalScrollBar();
+        bar.setUI(new javax.swing.plaf.basic.BasicScrollBarUI() {
+            @Override protected void configureScrollBarColors() {
+                thumbColor = Theme.LINE;
+                trackColor = Theme.SURFACE;
+            }
 
-        var actions = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        actions.add(refreshButton);
-        actions.add(downloadButton);
-        actions.add(chooseButton);
-        actions.add(uploadButton);
-        actions.add(selectedLabel);
+            @Override protected JButton createDecreaseButton(int orientation) {
+                return none();
+            }
 
-        progressBar.setStringPainted(true);
-        var bottom = new JPanel(new GridLayout(0, 1, 0, 4));
-        bottom.add(actions);
-        bottom.add(progressBar);
-        bottom.add(statusLabel);
+            @Override protected JButton createIncreaseButton(int orientation) {
+                return none();
+            }
 
-        var content = new JPanel(new BorderLayout(0, 8));
-        content.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
-        content.add(connection, BorderLayout.NORTH);
-        content.add(new JScrollPane(table), BorderLayout.CENTER);
-        content.add(bottom, BorderLayout.SOUTH);
+            private JButton none() {
+                var button = new JButton();
+                button.setPreferredSize(new java.awt.Dimension());
+                return button;
+            }
+        });
+        bar.setPreferredSize(new java.awt.Dimension(8, 0));
+        scroll.getViewport().setBackground(Theme.SURFACE);
+        var listCard = Theme.card(new BorderLayout());
+        listCard.add(scroll);
+        var search = new JTextField();
+        search.setToolTipText("Gõ để tìm theo tên tệp");
+        search.setBackground(Theme.BG);
+        search.setForeground(Theme.TEXT);
+        search.setCaretColor(Theme.TEXT);
+        search.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
+        var searchRow = new JPanel(new BorderLayout(10, 0));
+        searchRow.setOpaque(false);
+        searchRow.setBorder(BorderFactory.createEmptyBorder(0, 0, 8, 0));
+        searchRow.add(label("Tìm tệp"), BorderLayout.WEST);
+        searchRow.add(search);
+        listCard.add(searchRow, BorderLayout.NORTH);
+
+        var side = Theme.card(new GridLayout(0, 1, 0, 8));
+        String[][] kinds = {{"Tất cả tệp", ""}, {"Tài liệu", "docx?|txt|pdf|xlsx?|pptx?"},
+                {"Hình ảnh", "png|jpe?g|gif"}, {"Tệp nén", "zip|rar|7z"}};
+        var filters = new JButton[kinds.length];
+        String[] chosen = {""};
+        Runnable applyFilter = () -> {
+            var sorter = (javax.swing.table.TableRowSorter<?>) table.getRowSorter();
+            String text = search.getText().trim().toLowerCase();
+            String kind = chosen[0];
+            sorter.setRowFilter(new javax.swing.RowFilter<Object, Object>() {
+                @Override public boolean include(Entry<?, ?> entry) {
+                    String name = entry.getStringValue(0).toLowerCase();
+                    return name.contains(text) && (kind.isEmpty() || name.matches(".*\\.(" + kind + ")"));
+                }
+            });
+        };
+        for (int i = 0; i < kinds.length; i++) {
+            var filter = Theme.button(kinds[i][0], false);
+            int index = i;
+            filter.putClientProperty("active", i == 0);
+            filter.addActionListener(e -> {
+                chosen[0] = kinds[index][1];
+                for (var other : filters) {
+                    other.putClientProperty("active", other == filter);
+                    other.repaint();
+                }
+                applyFilter.run();
+            });
+            filters[i] = filter;
+            side.add(filter);
+        }
+        var total = label("0 tệp");
+        side.add(total);
+        model.addTableModelListener(e -> total.setText(model.getRowCount() + " tệp trên server"));
+        search.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { applyFilter.run(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { applyFilter.run(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { applyFilter.run(); }
+        });
+        var sidePanel = new JPanel(new BorderLayout());
+        sidePanel.setOpaque(false);
+        sidePanel.add(side, BorderLayout.NORTH);
+
+        var left = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        left.setOpaque(false);
+        left.add(refreshButton);
+        left.add(downloadButton);
+        var right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        right.setOpaque(false);
+        right.add(selectedLabel);
+        right.add(chooseButton);
+        right.add(uploadButton);
+        var actions = new JPanel(new BorderLayout());
+        actions.setOpaque(false);
+        actions.add(left, BorderLayout.WEST);
+        actions.add(right, BorderLayout.EAST);
+
+        selectedLabel.setForeground(Theme.MUTED);
+        selectedLabel.setPreferredSize(new java.awt.Dimension(300, 24));
+        selectedLabel.setHorizontalAlignment(JLabel.RIGHT);
+        statusLabel.setForeground(Theme.TEXT);
+        statusLabel.setFont(Theme.font(java.awt.Font.BOLD, 13));
+        progressBar.setUI(new Theme.SoftProgress());
+        progressBar.setForeground(Theme.ACCENT);
+        progressBar.setBackground(Theme.LINE);
+        progressBar.setBorderPainted(false);
+        progressBar.setPreferredSize(new java.awt.Dimension(0, 26));
+        progressBar.setOpaque(false);
+                var note = label(" ");
+        note.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 0));
+        statusLabel.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 0));
+        statusLabel.setIconTextGap(8);
+        // Dấu tích và chú thích chỉ hiện khi truyền tệp thành công.
+        statusLabel.addPropertyChangeListener("text", e -> {
+            String status = statusLabel.getText();
+            boolean done = status.startsWith("Đã tải lên") || status.startsWith("Đã lưu");
+            statusLabel.setIcon(done ? Theme.CHECK : null);
+            statusLabel.setForeground(done ? Theme.GREEN : Theme.TEXT);
+            note.setText(done ? "Đường truyền an toàn • Mã hóa AES-GCM, SHA-256 trùng khớp" : " ");
+        });
+        var info = Theme.glowCard(new GridLayout(0, 1, 0, 2));
+        info.add(statusLabel);
+        info.add(progressBar);
+        info.add(note);
+
+        var bottom = new JPanel(new BorderLayout(0, 12));
+        bottom.setOpaque(false);
+        bottom.add(actions, BorderLayout.NORTH);
+        bottom.add(info, BorderLayout.SOUTH);
+        var body = new JPanel(new BorderLayout(12, 12));
+        body.setBackground(Theme.BG);
+        body.setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
+        body.add(connection, BorderLayout.NORTH);
+        body.add(listCard, BorderLayout.CENTER);
+        body.add(sidePanel, BorderLayout.WEST);
+        body.add(bottom, BorderLayout.SOUTH);
+        var content = new JPanel(new BorderLayout());
+        content.add(header, BorderLayout.NORTH);
+        content.add(body, BorderLayout.CENTER);
         setContentPane(content);
+        var drop = new javax.swing.TransferHandler() {
+            @Override public boolean canImport(TransferSupport support) {
+                return !busy && support.isDataFlavorSupported(java.awt.datatransfer.DataFlavor.javaFileListFlavor);
+            }
+
+            @Override public boolean importData(TransferSupport support) {
+                if (!canImport(support)) {
+                    return false;
+                }
+                try {
+                    var files = (List<?>) support.getTransferable()
+                            .getTransferData(java.awt.datatransfer.DataFlavor.javaFileListFlavor);
+                    if (files.size() != 1 || !(files.get(0) instanceof File file) || !file.isFile()) {
+                        showError("Mỗi lần kéo thả một tệp thôi nhé.");
+                        return false;
+                    }
+                    uploadFile = file; // Giống Chọn tệp: còn phải bấm Tải lên.
+                    selectedLabel.setText(file.getName());
+                    updateButtons();
+                    return true;
+                } catch (java.awt.datatransfer.UnsupportedFlavorException | IOException e) {
+                    showError("Không đọc được tệp vừa thả.");
+                    return false;
+                }
+            }
+        };
+        content.setTransferHandler(drop);
+        table.setTransferHandler(drop);
 
         connectButton.addActionListener(e -> connect());
         disconnectButton.addActionListener(e -> disconnect());
@@ -142,8 +341,15 @@ public final class ClientGUI extends JFrame {
             }
         });
         updateButtons();
-        setSize(760, 480);
+        setSize(1040, 700);
+        setMinimumSize(new java.awt.Dimension(900, 620));
         setLocationRelativeTo(null);
+    }
+
+    private static JLabel label(String text) {
+        var label = new JLabel(text);
+        label.setForeground(Theme.MUTED);
+        return label;
     }
 
     private void connect() {
@@ -223,7 +429,7 @@ public final class ClientGUI extends JFrame {
             return new Uploaded(saved, current.list());
         }, result -> {
             showFiles(result.files());
-            statusLabel.setText("Tải lên xong: " + result.name());
+            statusLabel.setText("Đã tải lên thành công: " + result.name());
         });
     }
 
@@ -372,6 +578,11 @@ public final class ClientGUI extends JFrame {
     private void updateButtons() {
         boolean connected = client != null && client.isConnected();
         boolean idle = !busy;
+        badgeLabel.setText(connected ? "Đã kết nối" : "Ngoại tuyến");
+        badgeLabel.setForeground(connected ? Theme.GREEN : Theme.MUTED);
+        hintLabel.setText(connected ? "Đã kết nối, tệp được mã hóa khi truyền" : "Nhập IP và cổng rồi bấm Kết nối");
+        connectButton.setText(connected ? "Đang kết nối" : "Kết nối");
+        connectButton.putClientProperty("lit", connected);
         hostField.setEnabled(idle && !connected);
         portField.setEnabled(idle && !connected);
         connectButton.setEnabled(idle && !connected);
