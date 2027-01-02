@@ -1,5 +1,7 @@
 # Phân công và cách ghép code
 
+**Kế hoạch, chưa triển khai** — [Tự dò server qua UDP và phân công Bảo #18, Duy #19](TU-DO-SERVER.md). Hiện tại vẫn nhập IP ZeroTier và cổng TCP bằng tay.
+
 [Trang chính](../README.md) · [Giao thức](GIAO-THUC.md) · [Kiểm thử](KIEM-THU.md)
 
 Nhóm trưởng theo phiếu đăng ký là Trần Ngô Trung Kiên. Phan Quốc Bảo điều phối phần kỹ thuật và tích hợp. Ba người triển khai cùng chịu trách nhiệm kiểm thử phần mình viết và giải thích được đoạn dữ liệu đi qua phần đó.

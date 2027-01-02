@@ -1,5 +1,7 @@
 # Hệ thống File Sharing với Tính năng Nén và Mã hóa Dữ liệu truyền tải
 
+**Kế hoạch, chưa triển khai** — [Tự dò server qua UDP và phân công Bảo #18, Duy #19](docs/TU-DO-SERVER.md). Hiện tại vẫn nhập IP ZeroTier và cổng TCP bằng tay.
+
 **HUTECH · CMP180 · Lập trình mạng máy tính · 23DTHE2 · Nhóm 03**
 
 **[Hướng dẫn demo 3 máy qua ZeroTier](docs/ZEROTIER.md)** — Bảo chạy server, Duy và Lâm chạy client. Mỗi máy dùng một mạng Internet riêng. Đã kết nối ZeroTier, đang chờ kiểm thử truyền tệp trên cả ba máy.
