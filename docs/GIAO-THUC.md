@@ -58,7 +58,7 @@ Chọn đích trước khi gọi DOWNLOAD. `Files.move` mặc định từ chố
 | --- | --- |
 | ERR INVALID_NAME | Chỉ nhận tên đơn hợp lệ theo `Protocol.validName`. Chặn tên ẩn, đường dẫn và tên dài quá 240 byte UTF-8. |
 | ERR KEY_REQUIRED | Server chưa nạp khóa. Khởi tạo khóa một lần và khởi động lại. |
-| ERR EXISTS | Kho thử đã có tên này. Đổi tên rồi thử lại. |
+| ERR EXISTS | Tên đã có và kho không cấp được tên mới. StorageManager tự thêm ` (1)`, ` (2)`, kho thử luôn trả lỗi này. |
 | ERR NOT_FOUND, ERR UNAVAILABLE | Tệp thiếu hoặc không chuẩn bị được. Làm mới danh sách, kiểm tra dung lượng hoặc quyền đọc. |
 | ERR TOO_MANY_FILES | Kho vượt 10.000 mục. |
 | ERR BAD_COMMAND, ERR TRANSFER_FAILED | Server đóng phiên. Khi lỗi giữa bản tin, có thể chỉ nhận EOF hoặc lỗi socket. |
